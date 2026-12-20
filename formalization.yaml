@@ -1,0 +1,142 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "Quadratic logarithmic growth and exact limsup for Steinerberger's greedy torus sequence (OPEN-059)"
+  description: >-
+    Standalone Lean 4 (v4.36.0) / Mathlib formalization refuting the O(log n)
+    conjecture in Stefan Steinerberger's "Some Open Problems" (Section 23,
+    pp. 25-26) for the greedy energy sequence on T = R/Z with kernel
+    f(x) = {x}^2 - {x} + 1/6. Starting from an arbitrary initial point x 0 and
+    picking any global minimizer of sum_{j=0}^{n-1} f(x - x_j) at each step
+    (arbitrary tie-breaking), the harmonic exponential sum
+    S(x, n) = sum_{ell=1}^{n} (1/ell) * |sum_{j=0}^{n-1} exp(2*pi*i*ell*x_j)|
+    satisfies limsup_{n -> infty} S(x, n) / (log n)^2 = 1 / (6 * log 2)
+    (Open059.greedy_limsup_eq) and therefore is not O(log n)
+    (Open059.greedy_refutes_O_log). The proof establishes an exact dyadic grid
+    identity, a nested dyadic prefix invariant, an exact Fourier modulus
+    formula |sum e(2^v h x_j)| = 2^{v+1} dist(n / 2^{v+1}, Z), a uniform
+    upper bound, and a matching lower bound along n_m = (4^m - 1) / 3.
+  authors:
+    - "Antoine Lavault"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Antoine Lavault"
+
+classification:
+  arxiv:
+    - "math.CA"
+    - "math.NT"
+    - "math.CO"
+  msc2020:
+    - "11K38"
+    - "11L03"
+    - "42A16"
+    - "31C20"
+
+sources:
+  - title: "Some Open Problems, Section 23: A Greedy Energy Sequence on the Unit Interval"
+    authors:
+      - "Stefan Steinerberger"
+    id: "https://faculty.washington.edu/steinerb/openproblems.pdf"
+    type: "other"
+    location: "Section 23, pp. 25-26 (earlier editions: Section 20, p. 23)"
+    relationship: "background"
+    note: "Source of the O(log n) conjecture refuted by Open059.greedy_refutes_O_log."
+  - title: "Positive-definite functions, exponential sums and the greedy algorithm: a curious phenomenon"
+    authors:
+      - "Louis Brown"
+      - "Stefan Steinerberger"
+    id: "https://doi.org/10.1016/j.jco.2020.101485"
+    type: "paper"
+    location: "Journal of Complexity, Vol. 61, 101485 (2020); arXiv:1908.11228"
+    relationship: "background"
+    note: "Establishes L^infinity potential bounds for greedy energy sequences."
+  - title: "Greedy energy minimization can count in binary: point charges and the van der Corput sequence"
+    authors:
+      - "Florian Pausinger"
+    id: "https://doi.org/10.1007/s10231-020-00990-7"
+    type: "paper"
+    location: "Annali di Matematica Pura ed Applicata, Vol. 200, pp. 165-186 (2021); arXiv:1905.09641"
+    relationship: "background"
+    note: "Binary van der Corput structure for greedy energy minimization of symmetric convex kernels."
+  - title: "Dynamically defined sequences with small discrepancy"
+    authors:
+      - "Stefan Steinerberger"
+    id: "https://doi.org/10.1007/s00605-019-01360-z"
+    type: "paper"
+    location: "Monatshefte fuer Mathematik, Vol. 191, pp. 639-655 (2020); arXiv:1902.03269"
+    relationship: "background"
+    note: "Introduces greedy dynamical low-discrepancy sequences on the torus."
+  - title: "Exact quadratic logarithmic growth of Steinerberger's greedy torus exponential sum"
+    authors:
+      - "Antoine Lavault"
+    type: "original-proof"
+    id: "https://doi.org/10.5281/zenodo.25440145"
+    relationship: "other"
+    author_endorsement: "participated"
+    note: >-
+      Self-contained proof of the dyadic prefix invariant, exact Fourier
+      modulus, uniform O((log n)^2) upper bound, matching lower bound along
+      n_m = (4^m - 1) / 3, and exact limsup 1 / (6 * log 2).
+
+      Archived companion proof (hexagon:2612.04727v1).
+
+status:
+  scope: >-
+    Proves Open059.greedy_refutes_O_log and Open059.greedy_limsup_eq in
+    Solution.lean with zero sorry, zero admit, zero custom axioms, and zero
+    native_decide, using only propext, Quot.sound, and Classical.choice.
+    Challenge.lean states the identical definitions (zero sorry) and target
+    theorems with the expected sorry placeholders.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Quot.sound"
+    - "Classical.choice"
+
+automation:
+  methods:
+    - method: "agent"
+      framework: "Antigravity (Gemini Neon, Opus 5.5) + Codex Astra 6.3 review"
+      tool_setup: >-
+        Lean 4 (v4.36.0) + Mathlib (v4.36.0) formalization, verification, and
+        Palomar packaging directed by Antoine Lavault.
+      prompting_notes: >-
+        AI-assisted drafting and Lean 4 formalization using Gemini Neon and
+        Opus 5.5, with adversarial read-only review using Codex Astra 6.3.
+
+fidelity:
+  divergences: >-
+    None known. The kernel f(x) = {x}^2 - {x} + 1/6, arbitrary-tie-breaking
+    greedy recurrence on R/Z, and weighted exponential sum S(x, n) faithfully
+    match Steinerberger's "Some Open Problems", Section 23, pp. 25-26. The
+    initial point x 0 is arbitrary (single-point initialization).
+
+review:
+  status: "ai-reviewed"
+  reviewers:
+    - "Codex Astra 6.3 (read-only adversarial review)"
+  notes: >-
+    Verified via lake build (exit 0, zero sorry warnings in Solution),
+    #print axioms (propext, Classical.choice, Quot.sound only), and static
+    Palomar preflight. comparator.json (enable_nanoda: true) is configured for
+    kernel equivalence checking between Challenge and Solution.
+
+alignment:
+  namespace: "Open059"
+  statements:
+    - source: "Refutation of S(n) = O(log n) in Steinerberger, Some Open Problems, Section 23"
+      lean: "Open059.greedy_refutes_O_log"
+      module: "Solution"
+      status: "proved"
+      note: "Proves that no constant C satisfies S(x, n) <= C * (log n + 1) for all n >= 1."
+    - source: "Exact limsup of S(n) / (log n)^2"
+      lean: "Open059.greedy_limsup_eq"
+      module: "Solution"
+      status: "proved"
+      note: "Proves Filter.limsup (fun n => S x n / (Real.log n)^2) Filter.atTop = 1 / (6 * Real.log 2)."
+
+acknowledgements: >-
+  Lean 4, Mathlib, and Stefan Steinerberger's open problems collection.
